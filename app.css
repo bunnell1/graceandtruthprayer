@@ -1,4 +1,9 @@
 
+a { color: var(--olive); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--copper); }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 :root {
   --surface: #FFFCF8;
   --border: #E4DDD2;
@@ -10,13 +15,16 @@ html[data-theme="dark"] {
   --card: #1E2420;
   --ink: #F3EFE7;
   --muted: #B7AFA4;
-  --line: #33403A;
-  --surface: #1E2420;
-  --border: #33403A;
-  --hover: #26302B;
+  --line: #3a4a42;
+  --olive: #D7C4A3;
+  --copper: #D4B483;
+  --surface: #252b28;
+  --border: #3a4a42;
+  --hover: #2a3530;
 }
 .module-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
 .module-card, .module-item {
+  background: var(--surface, #252b28);
   background: var(--surface, var(--card));
   border: 1px solid var(--border, var(--line));
   border-radius: 12px;
@@ -158,9 +166,12 @@ html[data-theme="dark"] {
   --card: #1E2420;
   --ink: #F3EFE7;
   --muted: #B7AFA4;
-  --line: #33403A;
+  --line: #3a4a42;
   --olive: #D7C4A3;
   --copper: #D4B483;
+  --surface: #252b28;
+  --border: #3a4a42;
+  --hover: #2a3530;
 }
 .theme-toggle {
   background: transparent;
@@ -207,6 +218,7 @@ footer a:hover { text-decoration: underline; }
 
 .module-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
 .module-card, .module-item {
+  background: var(--surface, #252b28);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 12px;
