@@ -230,3 +230,7 @@ footer a:hover { text-decoration: underline; }
 .module-card h3, .module-item h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
 .module-card p, .module-item p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
+
+nav a[aria-current="page"] { color: var(--ink) !important; font-weight: 600; }
+nav a[aria-current="page"] span { border-bottom: 2px solid var(--copper); }
+
