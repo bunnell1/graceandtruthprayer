@@ -173,3 +173,17 @@ footer a:hover { text-decoration: underline; }
 
 .hero-logo { max-width: 280px; height: auto; margin: 1rem auto; display: block; border-radius: 0.5rem; }
 
+
+.module-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
+.module-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.module-item:hover { border-color: var(--copper); background: var(--paper-2); }
+.module-item h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.module-item p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
