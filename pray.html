@@ -37,6 +37,14 @@
       <textarea id="prayer-verses" rows="3" placeholder="Philippians 4:6-7&#10;1 Peter 5:7" style="width:100%;padding:0.7rem;border:1px solid var(--line);border-radius:0.5rem;"></textarea>
       <button class="btn solid" type="button" onclick="generatePrayer()" style="margin-top:0.6rem;">Write a Prayer</button>
       <div id="prayer-result" style="margin-top:1.2rem;"></div>
+      <div id="prayer-actions" style="margin-top:0.8rem;display:none;gap:0.5rem;flex-wrap:wrap;">
+        <input type="text" id="prayer-name" placeholder="Prayer name" style="padding:0.5rem;border:1px solid var(--line);border-radius:0.5rem;width:150px;">
+        <button class="btn" type="button" onclick="savePrayer()">Save</button>
+        <button class="btn quiet" type="button" onclick="downloadPrayer()">Download</button>
+        <button class="btn quiet" type="button" onclick="document.getElementById('upload-input').click()">Upload</button>
+        <input type="file" id="upload-input" accept=".txt" style="display:none;" onchange="uploadPrayer(event)">
+        <button class="btn quiet" type="button" onclick="clearPrayer()">Clear</button>
+      </div>
     </div>
   </main>
   <footer>
@@ -56,6 +64,48 @@ const SUPABASE_URL = 'https://nvxtvwdvvzhbsvbpnlgz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_U511agudgV1tcFiEIIGbFg_EPDltBn3';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+function savePrayer() {
+  const name = document.getElementById('prayer-name').value.trim() || 'Untitled';
+  const text = document.getElementById('prayer-result').innerText;
+  if (!text.trim()) return;
+  const prayers = JSON.parse(localStorage.getItem('written-prayers') || '{}');
+  prayers[name] = text;
+  localStorage.setItem('written-prayers', JSON.stringify(prayers));
+  alert('Saved: ' + name);
+}
+
+function downloadPrayer() {
+  const name = document.getElementById('prayer-name').value.trim() || 'prayer';
+  const text = document.getElementById('prayer-result').innerText;
+  if (!text.trim()) return;
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name.replace(/[^a-z0-9]/gi, '_') + '.txt';
+  a.click();
+}
+
+function uploadPrayer(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('prayer-result').innerHTML = '<div class="module-card">' + e.target.result.replace(/\n/g, '<br>') + '</div>';
+    document.getElementById('prayer-actions').style.display = 'flex';
+    document.getElementById('prayer-name').value = file.name.replace(/\.txt$/i, '');
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function clearPrayer() {
+  document.getElementById('prayer-result').innerHTML = '';
+  document.getElementById('prayer-actions').style.display = 'none';
+  document.getElementById('prayer-name').value = '';
+  document.getElementById('prayer-q').value = '';
+  document.getElementById('prayer-verses').value = '';
+}
+
 async function generatePrayer() {
   const q = document.getElementById('prayer-q').value.trim();
   const versesRaw = document.getElementById('prayer-verses').value.trim();
@@ -71,6 +121,7 @@ async function generatePrayer() {
       return;
     }
     result.innerHTML = '<div class="module-card">' + data.prayer.replace(/\n/g, '<br>') + '</div>';
+    document.getElementById('prayer-actions').style.display = 'flex';
   } catch (e) {
     result.innerHTML = '<p>Could not write the prayer. Try again.</p>';
   }
