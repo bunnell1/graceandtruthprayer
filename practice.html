@@ -49,45 +49,90 @@ const practices = [
     id: "alone",
     title: "Practice Alone First",
     summary: "Pray out loud when you're by yourself.",
-    content: "Pray out loud when you're by yourself (driving, walking, in an empty room). This removes the pressure of an audience while you get used to hearing your own voice directed toward God."
+    content: "Pray out loud when you're by yourself — driving, walking, in an empty room. This removes the pressure of an audience while you get used to hearing your own voice directed toward God. The awkwardness of hearing yourself is normal. It decreases with repetition. Many people find that once they've prayed aloud alone for a week, praying with others becomes less intimidating.",
+    steps: [
+      "Choose a time when you're alone: commuting, walking, or a quiet room.",
+      "Start with one sentence: 'Father, You are…'",
+      "Add one thanksgiving and one request.",
+      "Keep it under a minute at first.",
+      "Repeat daily for a week before trying with others."
+    ]
   },
   {
     id: "write",
     title: "Write, Then Speak",
     summary: "Write short prayers, then read them aloud.",
-    content: "Write short prayers in a notebook or notes app, then read them aloud. Over time you'll need the notes less. You can also pray Scripture itself (Psalms, the Lord's Prayer, Paul's prayers). This keeps your words grounded and rich without inventing language on the spot."
+    content: "Write short prayers in a notebook or notes app, then read them aloud. Over time you'll need the notes less. You can also pray Scripture itself — the Psalms, the Lord's Prayer, Paul's prayers in Ephesians 1 and 3 or Colossians 1. This keeps your words grounded and rich without inventing language on the spot. Writing slows the mind and gives the heart time to form clear sentences.",
+    steps: [
+      "Write a three-sentence prayer: adoration, thanksgiving, request.",
+      "Read it aloud once.",
+      "Put the notes away and try to pray the same content from memory.",
+      "Or open a Psalm and pray through it line by line in your own words."
+    ]
   },
   {
     id: "slowly",
     title: "Speak Slowly and Simply",
     summary: "Short sentences, ordinary language, pauses.",
-    content: "Rushing creates anxiety. Short sentences, ordinary language, and pauses are better than trying to sound spiritual. Jesus warned against empty phrases (Matthew 6:7). Clear and sincere beats polished and long."
+    content: "Rushing creates anxiety. Short sentences, ordinary language, and pauses are better than trying to sound spiritual. Jesus warned against empty phrases (Matthew 6:7). Clear and sincere beats polished and long. Pauses are not failure; they are space for the heart to catch up with the mouth. Most people speak faster when nervous. Deliberately slowing down reduces the anxiety.",
+    steps: [
+      "Before you start, take one breath.",
+      "Speak one sentence, then pause.",
+      "Use ordinary words. Avoid phrases you wouldn't use in conversation.",
+      "If you get stuck, say 'Father, I don't know how to say this, but…' and continue."
+    ]
   },
   {
     id: "listen",
     title: "Listen to Others",
     summary: "Notice how people who pray naturally do it.",
-    content: "Pay attention in church, small group, or prayer meetings. Notice how people who pray naturally do it — they're usually more conversational than formal. You can also listen to recorded prayers from trusted teachers, then try praying in a similar spirit in your own words."
+    content: "Pay attention in church, small group, or prayer meetings. Notice how people who pray naturally do it — they're usually more conversational than formal. They use short sentences, name specific people, and don't try to cover everything. You can also listen to recorded prayers from trusted teachers, then try praying in a similar spirit in your own words. Listening trains the ear before the mouth.",
+    steps: [
+      "In the next prayer meeting, listen for one phrase that sounds natural.",
+      "Notice how long their sentences are.",
+      "Notice whether they name specific people or speak generally.",
+      "Try one of their patterns in your own words later."
+    ]
   },
   {
     id: "small-group",
     title: "Pray with One or Two Trusted People",
     summary: "Start in a small, safe setting.",
-    content: "Starting in a small, safe setting is less intimidating than a large group. Agree beforehand that short, honest prayers are welcome. Many people find that once they've prayed aloud a few times in a low-pressure setting, the fear drops significantly."
+    content: "Starting in a small, safe setting is less intimidating than a large group. Agree beforehand that short, honest prayers are welcome. Many people find that once they've prayed aloud a few times in a low-pressure setting, the fear drops significantly. The goal is not to impress but to practice. A two-sentence prayer is enough.",
+    steps: [
+      "Ask one trusted person to pray with you for five minutes.",
+      "Agree that short prayers are welcome.",
+      "Pray one sentence each, then stop.",
+      "Repeat weekly until it feels ordinary."
+    ]
   },
   {
     id: "record",
     title: "Record Yourself (Optional)",
     summary: "Pray for 1–2 minutes, then listen back.",
-    content: "Pray for 1–2 minutes on your phone, then listen back. You'll quickly notice habits (rushing, filler words, getting stuck) and can gently correct them. Most people are surprised that they sound more natural than they felt."
+    content: "Pray for 1–2 minutes on your phone, then listen back. You'll quickly notice habits — rushing, filler words, getting stuck — and can gently correct them. Most people are surprised that they sound more natural than they felt. The recording is for you alone. Delete it after listening. The point is awareness, not performance.",
+    steps: [
+      "Open a voice memo app.",
+      "Pray for one minute: adoration, thanksgiving, one request.",
+      "Listen back once.",
+      "Note one thing to adjust next time.",
+      "Delete the recording."
+    ]
   },
   {
     id: "exercise",
     title: "Simple Starting Exercise",
     summary: "Once a day, under a minute.",
-    content: "This week, try this once a day: Open with one sentence of adoration (Father, You are…). Thank Him for one specific thing. Ask for one thing for someone else. Close in Jesus' name. Keep it under a minute at first if that feels easier. Consistency matters more than length."
+    content: "This week, try this once a day. Keep it under a minute at first if that feels easier. Consistency matters more than length. The goal is to build the habit of speaking to God out loud, not to produce eloquent prayers. After a week, the awkwardness decreases and the sentences come more easily.",
+    steps: [
+      "Open with one sentence of adoration: 'Father, You are…'",
+      "Thank Him for one specific thing.",
+      "Ask for one thing for someone else.",
+      "Close in Jesus' name.",
+      "Repeat daily for seven days."
+    ]
   }
-];
+]
 
 function showList() {
   document.getElementById('practice-list').classList.remove('hidden');
@@ -102,10 +147,12 @@ function showPractice(id) {
   if (!p) return;
   document.getElementById('practice-list').classList.add('hidden');
   document.getElementById('practice-detail').classList.remove('hidden');
+  const steps = (p.steps || []).map(s => `<li>${s}</li>`).join('');
   document.getElementById('practice-detail').innerHTML = `
     <button class="btn quiet" onclick="showList()">← Back</button>
     <h2>${p.title}</h2>
     <p>${p.content}</p>
+    ${steps ? '<h3>Try This</h3><ol>' + steps + '</ol>' : ''}
   `;
 }
 
