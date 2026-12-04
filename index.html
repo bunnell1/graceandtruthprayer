@@ -61,6 +61,42 @@
     <p>© 2026 Grace & Truth Prayer</p>
   </footer>
 </div>
+
+<script>
+const catalog = [
+  { type: "learn", id: "acts", title: "ACTS: A Simple Framework", summary: "Adoration, Confession, Thanksgiving, Supplication", url: "learn.html" },
+  { type: "learn", id: "lords-prayer", title: "The Lord's Prayer", summary: "The primary model Jesus gave", url: "learn.html" },
+  { type: "learn", id: "john-17", title: "Jesus' High Priestly Prayer", summary: "John 17 — a rich model for intercession", url: "learn.html" },
+  { type: "learn", id: "paul", title: "Paul's Prayers for the Churches", summary: "Focus on spiritual growth", url: "learn.html" },
+  { type: "learn", id: "ot-models", title: "Old Testament Models", summary: "Daniel, Nehemiah, and the Psalms", url: "learn.html" },
+  { type: "learn", id: "rhythm", title: "A Simple Biblical Rhythm", summary: "A consistent movement across Scripture", url: "learn.html" },
+  { type: "practice", id: "alone", title: "Practice Alone First", summary: "Pray out loud when you're by yourself", url: "practice.html" },
+  { type: "practice", id: "write", title: "Write, Then Speak", summary: "Write short prayers, then read them aloud", url: "practice.html" },
+  { type: "practice", id: "slowly", title: "Speak Slowly and Simply", summary: "Short sentences, ordinary language, pauses", url: "practice.html" },
+  { type: "practice", id: "listen", title: "Listen to Others", summary: "Notice how people who pray naturally do it", url: "practice.html" },
+  { type: "practice", id: "small-group", title: "Pray with One or Two Trusted People", summary: "Start in a small, safe setting", url: "practice.html" },
+  { type: "practice", id: "record", title: "Record Yourself", summary: "Pray for 1–2 minutes, then listen back", url: "practice.html" },
+  { type: "practice", id: "exercise", title: "Simple Starting Exercise", summary: "Once a day, under a minute", url: "practice.html" }
+];
+
+function doHomeSearch() {
+  const q = document.getElementById('home-search').value.trim().toLowerCase();
+  if (!q) return;
+  const el = document.getElementById('home-results');
+  const words = q.split(/\s+/).filter(w => w.length > 2);
+  const matches = catalog.filter(c => {
+    const text = (c.title + ' ' + c.summary).toLowerCase();
+    return words.some(w => text.includes(w));
+  }).slice(0, 5);
+  if (!matches.length) {
+    el.innerHTML = '<p>No matches. Try a different word.</p>';
+    return;
+  }
+  el.innerHTML = matches.map(m => 
+    `<p><a href="${m.url}">${m.title}</a> — ${m.summary}</p>`
+  ).join('');
+}
+</script>
 <script src="app.js"></script>
 </body>
 </html>
