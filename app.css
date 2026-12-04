@@ -16,7 +16,7 @@ html[data-theme="dark"] {
   --hover: #26302B;
 }
 .module-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
-.module-item {
+.module-card, .module-item {
   background: var(--surface, var(--card));
   border: 1px solid var(--border, var(--line));
   border-radius: 12px;
@@ -24,9 +24,9 @@ html[data-theme="dark"] {
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
-.module-item:hover { border-color: var(--gold, var(--copper)); background: var(--hover, var(--card)); }
-.module-item h3 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--ink); }
-.module-item p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.module-card:hover, .module-item:hover { border-color: var(--gold, var(--copper)); background: var(--hover, var(--card)); }
+.module-card h3, .module-item h3 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--ink); }
+.module-card p, .module-item p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 a { color: var(--olive); text-decoration: underline; }
 a:hover { color: var(--copper); }
 :root { --paper:#f3eee4; --card:#fbf8f2; --ink:#1c2419; --muted:#4a5244; --line:#e0d6c6; --olive:#2f4a38; --copper:#8d4e2b; }
@@ -206,7 +206,7 @@ footer a:hover { text-decoration: underline; }
 
 
 .module-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
-.module-item {
+.module-card, .module-item {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -214,7 +214,7 @@ footer a:hover { text-decoration: underline; }
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
-.module-item:hover { border-color: var(--copper); background: var(--paper-2); }
-.module-item h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
-.module-item p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.module-card:hover, .module-item:hover { border-color: var(--copper); background: var(--paper-2); }
+.module-card h3, .module-item h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.module-card p, .module-item p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
