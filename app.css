@@ -12,15 +12,12 @@ nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 html[data-theme="dark"] {
   --paper: #141816;
-  --card: #1E2420;
+  --card: #1c2420;
   --ink: #F3EFE7;
   --muted: #B7AFA4;
   --line: #3a4a42;
   --olive: #D7C4A3;
   --copper: #D4B483;
-  --surface: #252b28;
-  --border: #3a4a42;
-  --hover: #2a3530;
 }
 .module-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
 .module-card, .module-item {
@@ -37,7 +34,7 @@ html[data-theme="dark"] {
 .module-card p, .module-item p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 a { color: var(--olive); text-decoration: underline; }
 a:hover { color: var(--copper); }
-:root { --paper:#f3eee4; --card:#fbf8f2; --ink:#1c2419; --muted:#4a5244; --line:#e0d6c6; --olive:#2f4a38; --copper:#8d4e2b; }
+:root { --paper:#f3eee4; --card:#fffdf9; --ink:#1c2419; --muted:#4a5244; --line:#e0d6c6; --olive:#2f4a38; --copper:#8d4e2b; }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Source Sans 3", sans-serif; }
     h1,h2,.display { font-family: "Source Sans 3", sans-serif; font-weight: 600; letter-spacing: -0.01em; }
@@ -163,15 +160,12 @@ details.note-expand .hint { margin-top:.5rem; }
 
 html[data-theme="dark"] {
   --paper: #141816;
-  --card: #1E2420;
+  --card: #1c2420;
   --ink: #F3EFE7;
   --muted: #B7AFA4;
   --line: #3a4a42;
   --olive: #D7C4A3;
   --copper: #D4B483;
-  --surface: #252b28;
-  --border: #3a4a42;
-  --hover: #2a3530;
 }
 .theme-toggle {
   background: transparent;
