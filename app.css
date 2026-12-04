@@ -170,3 +170,6 @@ footer a:hover { text-decoration: underline; }
   .module-card { padding: 1rem; }
   .module-card h3 { font-size: 1.1rem; }
 }
+
+.hero-logo { max-width: 280px; height: auto; margin: 1rem auto; display: block; border-radius: 0.5rem; }
+
