@@ -24,7 +24,7 @@ html[data-theme="dark"] {
 }
 .module-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
 .module-card, .module-item {
-  background: var(--surface, #252b28);
+  background: var(--card);
   background: var(--surface, var(--card));
   border: 1px solid var(--border, var(--line));
   border-radius: 12px;
@@ -218,7 +218,7 @@ footer a:hover { text-decoration: underline; }
 
 .module-list { display: grid; gap: 0.65rem; margin-top: 1rem; }
 .module-card, .module-item {
-  background: var(--surface, #252b28);
+  background: var(--card);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -234,3 +234,6 @@ footer a:hover { text-decoration: underline; }
 nav a[aria-current="page"] { color: var(--ink) !important; font-weight: 600; }
 nav a[aria-current="page"] span { border-bottom: 2px solid var(--copper); }
 
+
+.module-card h3, .module-item h3 { color: var(--olive); }
+.module-card p, .module-item p { color: var(--muted); }
