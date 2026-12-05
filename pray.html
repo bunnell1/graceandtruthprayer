@@ -114,7 +114,7 @@ async function generatePrayer() {
   const verses = versesRaw ? versesRaw.split(/[,\n]+/).map(s => s.trim()).filter(Boolean) : [];
   result.innerHTML = '<p>Writing…</p>';
   try {
-    const { data, error } = await sb.functions.invoke('pray', { body: { q, verses } });
+    const { data, error } = await sb.functions.invoke('pray', { body: { q, verses, length: 'paragraph' } });
     if (error) throw error;
     if (!data || !data.prayer) {
       result.innerHTML = '<p>No prayer returned. Try again.</p>';
