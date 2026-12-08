@@ -66,7 +66,8 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 function savePrayer() {
   const name = document.getElementById('prayer-name').value.trim() || 'Untitled';
-  const text = document.getElementById('prayer-result').innerText;
+  const textEl = document.getElementById('prayer-text');
+  const text = textEl ? textEl.value : document.getElementById('prayer-result').innerText;
   if (!text.trim()) return;
   const prayers = JSON.parse(localStorage.getItem('written-prayers') || '{}');
   prayers[name] = text;
@@ -76,7 +77,8 @@ function savePrayer() {
 
 function downloadPrayer() {
   const name = document.getElementById('prayer-name').value.trim() || 'prayer';
-  const text = document.getElementById('prayer-result').innerText;
+  const textEl = document.getElementById('prayer-text');
+  const text = textEl ? textEl.value : document.getElementById('prayer-result').innerText;
   if (!text.trim()) return;
   const blob = new Blob([text], { type: 'text/plain' });
   const a = document.createElement('a');
@@ -120,7 +122,7 @@ async function generatePrayer() {
       result.innerHTML = '<p>No prayer returned. Try again.</p>';
       return;
     }
-    result.innerHTML = '<div class="module-card">' + data.prayer.replace(/\n/g, '<br>') + '</div>';
+    result.innerHTML = '<textarea id="prayer-text" class="search" style="width:100%;min-height:200px;margin-top:0.5rem;">' + data.prayer + '</textarea>';
     
   } catch (e) {
     result.innerHTML = '<p>Could not write the prayer. Try again.</p>';
