@@ -39,6 +39,7 @@ a:hover { color: var(--copper); }
     body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Source Sans 3", sans-serif; }
     main { text-align: center; }
     main .actions { justify-content: center; }
+    main .eyebrow, main h1, main .lede, main p { text-align: center; }
     h1,h2,.display { font-family: "Source Sans 3", sans-serif; font-weight: 600; letter-spacing: -0.01em; }
     button, input { font: inherit; }
     button { cursor: pointer; }
