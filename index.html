@@ -29,25 +29,25 @@
   </header>
 
   <main>
-    <div style="text-align:center;">
+    <div class="hero">
       <img src="logo.png" alt="Grace & Truth Prayer" class="hero-logo">
-    </div>
-    <p class="eyebrow">Learn to pray. Pray out loud.</p>
-    <h1>Praying well is about authenticity and practice.</h1>
-    <p class="lede">God already knows your heart. Speaking aloud gives that heart a voice.</p>
-    <div style="max-width:36rem;margin:1.2rem 0;">
-      <div style="display:flex;gap:0.5rem;">
-        <input type="text" id="home-search" placeholder="e.g. ACTS, Lord's Prayer, intercession…" style="flex:1;padding:0.7rem;border:1px solid var(--line);border-radius:0.5rem;">
-        <button class="btn solid" type="button" onclick="doHomeSearch()">Find</button>
+      <p class="ornament"><span></span></p>
+      <h1>Praying well is about authenticity and practice.</h1>
+      <p class="tagline">God already knows your heart. Speaking aloud gives that heart a voice.</p>
+      <div style="max-width:36rem;margin:1.2rem auto;">
+        <div style="display:flex;gap:0.5rem;">
+          <input type="text" id="home-search" placeholder="e.g. ACTS, Lord's Prayer, intercession…" style="flex:1;padding:0.7rem;border:1px solid var(--border);border-radius:0.5rem;background:var(--input-bg);">
+          <button class="btn" type="button" onclick="doHomeSearch()">Find</button>
+        </div>
+        <div id="home-results" style="margin-top:0.8rem;"></div>
       </div>
-      <div id="home-results" style="margin-top:0.8rem;"></div>
+      <div class="btn-row">
+        <button class="btn" type="button" onclick="location.href='learn.html'">Learn</button>
+        <button class="btn" type="button" onclick="location.href='practice.html'">Practice</button>
+        <button class="btn" type="button" onclick="location.href='pray.html'">Write</button>
+      </div>
+      <p class="tagline" style="margin-top:1.2rem;font-size:0.95rem;">A preparation aid for praying. Scripture, models, and practical exercises. Used alongside the Bible, the local church, and the Holy Spirit.</p>
     </div>
-    <div class="actions">
-      <button class="btn solid" type="button" onclick="location.href='learn.html'">Learn</button>
-      <button class="btn solid" type="button" onclick="location.href='practice.html'">Practice</button>
-      <button class="btn solid" type="button" onclick="location.href='pray.html'">Write</button>
-    </div>
-    <p class="hint stay">A preparation aid for praying. Scripture, models, and practical exercises. Used alongside the Bible, the local church, and the Holy Spirit.</p>
   </main>
 
   <footer>
