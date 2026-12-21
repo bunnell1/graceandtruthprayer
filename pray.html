@@ -39,7 +39,7 @@
       <div id="prayer-result" style="margin-top:1rem;"></div>
       <div id="prayer-actions" style="margin-top:1rem;">
         <label style="display:block;margin-bottom:0.3rem;font-weight:600;">Save this prayer</label>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-top:0.5rem;">
           <input type="text" id="prayer-name" placeholder="Prayer name" style="padding:0.5rem;border:1px solid var(--line);border-radius:0.5rem;width:180px;">
           <button class="btn" type="button" onclick="savePrayer()">Save</button>
           <button class="btn quiet" type="button" onclick="downloadPrayer()">Download</button>
@@ -47,7 +47,6 @@
           <button class="btn quiet" type="button" onclick="clearPrayer()">Clear</button>
         </div>
         <input type="file" id="upload-input" accept=".txt" style="display:none;" onchange="uploadPrayer(event)">
-        <button class="btn quiet" type="button" onclick="clearPrayer()">Clear</button>
       </div>
     </div>
   </main>
