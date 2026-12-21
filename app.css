@@ -394,3 +394,27 @@ html[data-theme="dark"] .btn.quiet:hover,
 html[data-theme="dark"] .btn.solid:hover {
   color: #0F241C !important;
 }
+
+/* Dark mode button contrast */
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .btn.solid,
+html[data-theme="dark"] .btn.quiet {
+  background: #D7C4A3 !important;
+  color: #16382B !important;
+  border: 1px solid #D7C4A3 !important;
+}
+html[data-theme="dark"] .btn:hover,
+html[data-theme="dark"] .btn.solid:hover,
+html[data-theme="dark"] .btn.quiet:hover {
+  background: #E8D9BE !important;
+  color: #0F241C !important;
+}
+html[data-theme="dark"] .btn.quiet {
+  background: transparent !important;
+  color: #D7C4A3 !important;
+  border: 1px solid #D7C4A3 !important;
+}
+html[data-theme="dark"] .btn.quiet:hover {
+  background: #D7C4A3 !important;
+  color: #16382B !important;
+}
