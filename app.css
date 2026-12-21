@@ -365,3 +365,32 @@ main, .wrap { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 input, textarea { background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; }
 .btn.solid { background: var(--accent); color: white; }
 .btn.quiet { background: transparent; border: 1px solid var(--border); color: var(--accent); }
+
+/* Strategy/info boxes - ensure contrast in dark mode */
+html[data-theme="dark"] .form-view div[style*="background:var(--card)"],
+html[data-theme="dark"] div[style*="background:var(--card)"] {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+html[data-theme="dark"] .form-view div[style*="background:var(--card)"] p,
+html[data-theme="dark"] .form-view div[style*="background:var(--card)"] h4,
+html[data-theme="dark"] div[style*="background:var(--card)"] p,
+html[data-theme="dark"] div[style*="background:var(--card)"] h4 {
+  color: var(--text) !important;
+}
+html[data-theme="dark"] .form-view div[style*="background:var(--card)"] em,
+html[data-theme="dark"] div[style*="background:var(--card)"] em {
+  color: var(--muted) !important;
+}
+
+/* Button text contrast in dark mode */
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .btn.quiet,
+html[data-theme="dark"] .btn.solid {
+  color: #16382B !important;
+}
+html[data-theme="dark"] .btn:hover,
+html[data-theme="dark"] .btn.quiet:hover,
+html[data-theme="dark"] .btn.solid:hover {
+  color: #0F241C !important;
+}
