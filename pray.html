@@ -30,23 +30,34 @@
   <main>
     <h1>Write a Prayer</h1>
     <p class="lede">A short prayer shaped by Scripture.</p>
-    <div style="margin-top:1rem;max-width:36rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.15rem 1.25rem;">
-      <label for="prayer-q" style="display:block;margin-bottom:0.3rem;font-weight:600;">What are you praying about?</label>
-      <input type="text" id="prayer-q" placeholder="e.g. help for a struggling marriage" style="display:block;width:100%;padding:0.7rem;border:1px solid var(--line);border-radius:0.5rem;margin-bottom:0.8rem;">
-      <label for="prayer-verses" style="display:block;margin-bottom:0.3rem;font-weight:600;">Related passages (optional)</label>
-      <textarea id="prayer-verses" rows="3" placeholder="Philippians 4:6-7&#10;1 Peter 5:7" style="display:block;width:100%;padding:0.7rem;border:1px solid var(--line);border-radius:0.5rem;margin-bottom:0.8rem;"></textarea>
-      <button class="btn solid" type="button" onclick="generatePrayer()" style="margin-bottom:1rem;">Write a Prayer</button>
-      <div id="prayer-result" style="margin-top:1rem;"></div>
-      <div id="prayer-actions" style="margin-top:1rem;">
-        <label style="display:block;margin-bottom:0.3rem;font-weight:600;">Save this prayer</label>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-top:0.5rem;">
-          <input type="text" id="prayer-name" placeholder="Prayer name" style="padding:0.5rem;border:1px solid var(--line);border-radius:0.5rem;width:180px;">
-          <button class="btn" type="button" onclick="savePrayer()">Save</button>
-          <button class="btn quiet" type="button" onclick="downloadPrayer()">Download</button>
-          <button class="btn quiet" type="button" onclick="document.getElementById('upload-input').click()">Upload</button>
-          <button class="btn quiet" type="button" onclick="clearPrayer()">Clear</button>
+    <div style="margin-top:1rem;max-width:36rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;">
+      <div style="display:grid;gap:0.75rem;">
+        <div>
+          <label for="prayer-q" style="display:block;font-weight:600;margin-bottom:0.3rem;">What are you praying about?</label>
+          <input type="text" id="prayer-q" placeholder="e.g. help for a struggling marriage" style="width:100%;padding:0.7rem;border:1px solid var(--border);border-radius:0.5rem;">
         </div>
-        <input type="file" id="upload-input" accept=".txt" style="display:none;" onchange="uploadPrayer(event)">
+        <div>
+          <label for="prayer-verses" style="display:block;font-weight:600;margin-bottom:0.3rem;">Related passages (optional)</label>
+          <textarea id="prayer-verses" rows="3" placeholder="Philippians 4:6-7&#10;1 Peter 5:7" style="width:100%;padding:0.7rem;border:1px solid var(--border);border-radius:0.5rem;"></textarea>
+        </div>
+        <div>
+          <button class="btn solid" type="button" onclick="generatePrayer()">Write a Prayer</button>
+        </div>
+        <div id="prayer-result"></div>
+        <div style="border-top:1px solid var(--border);padding-top:0.75rem;margin-top:0.5rem;">
+          <label style="display:block;font-weight:600;margin-bottom:0.5rem;">Save this prayer</label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:0.5rem;align-items:center;">
+            <input type="text" id="prayer-name" placeholder="Prayer name" style="padding:0.5rem;border:1px solid var(--border);border-radius:0.5rem;">
+            <button class="btn" type="button" onclick="savePrayer()">Save</button>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap;">
+            <button class="btn quiet" type="button" onclick="downloadPrayer()">Download</button>
+            <button class="btn quiet" type="button" onclick="document.getElementById('upload-input').click()">Upload</button>
+            <button class="btn quiet" type="button" onclick="clearPrayer()">Clear</button>
+          </div>
+        </div>
+      </div>
+      <input type="file" id="upload-input" accept=".txt" style="display:none;" onchange="uploadPrayer(event)">
       </div>
     </div>
   </main>
