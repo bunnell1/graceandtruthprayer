@@ -418,3 +418,9 @@ html[data-theme="dark"] .btn.quiet:hover {
   background: #D7C4A3 !important;
   color: #16382B !important;
 }
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea {
+  color: var(--text) !important;
+  background: var(--input-bg) !important;
+}
