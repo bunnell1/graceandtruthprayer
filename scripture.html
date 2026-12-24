@@ -6,6 +6,7 @@
 <title>Scripture — Grace & Truth Prayer</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="stylesheet" href="app.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="wrap">
@@ -67,14 +68,31 @@
   </footer>
 </div>
 <script>
-function lookupScripture() {
+const SUPABASE_URL = 'https://nvxtvwdvvzhbsvbpnlgz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_U511agudgV1tcFiEIIGbFg_EPDltBn3';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function lookupScripture() {
   const q = document.getElementById('scripture-search').value.trim();
   if (!q) return;
   const el = document.getElementById('scripture-results');
-  el.innerHTML = '<p>Looking up "' + q + '"…</p>';
-  // Link to ESV.org for now
-  const url = 'https://www.esv.org/' + encodeURIComponent(q);
-  el.innerHTML = '<p><a href="' + url + '" target="_blank">Open ' + q + ' at ESV.org</a></p>';
+  el.innerHTML = '<p>Looking up…</p>';
+  try {
+    const { data, error } = await sb.functions.invoke('passage', { body: { q } });
+    if (error) {
+      el.innerHTML = '<p>Could not look up. <a href="https://www.esv.org/' + encodeURIComponent(q) + '" target="_blank">Open at ESV.org</a></p>';
+      return;
+    }
+    if (data && data.passages && data.passages.length) {
+      el.innerHTML = data.passages.map(p => 
+        '<div style="margin-bottom:1rem;padding:0.75rem;background:var(--surface);border:1px solid var(--border);border-radius:0.5rem;"><strong>' + (p.ref || '') + '</strong><p style="margin:0.3rem 0 0;">' + (p.text || '') + '</p></div>'
+      ).join('');
+      return;
+    }
+    el.innerHTML = '<p>Not found. <a href="https://www.esv.org/' + encodeURIComponent(q) + '" target="_blank">Try ESV.org</a></p>';
+  } catch (e) {
+    el.innerHTML = '<p>Could not load. <a href="https://www.esv.org/' + encodeURIComponent(q) + '" target="_blank">Open at ESV.org</a></p>';
+  }
 }
 </script>
 <script src="app.js"></script>
