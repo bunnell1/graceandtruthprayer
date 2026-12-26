@@ -113,8 +113,12 @@ function uploadPrayer(event) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = function(e) {
-    document.getElementById('prayer-result').innerHTML = '<div class="module-card">' + e.target.result.replace(/\n/g, '<br>') + '</div>';
-    
+    const text = e.target.result;
+    document.getElementById('prayer-result').innerHTML = 
+      '<label style="display:block;font-weight:600;margin-bottom:0.3rem;">Edit prayer</label>' +
+      '<textarea id="prayer-text" style="width:100%;min-height:120px;padding:0.7rem;border:1px solid var(--border);border-radius:0.5rem;">' + 
+      text.replace(/</g, '<').replace(/>/g, '>') + 
+      '</textarea>';
     document.getElementById('prayer-name').value = file.name.replace(/\.txt$/i, '');
   };
   reader.readAsText(file);
@@ -123,7 +127,8 @@ function uploadPrayer(event) {
 
 function clearPrayer() {
   document.getElementById('prayer-result').innerHTML = '';
-  
+  const textEl = document.getElementById('prayer-text');
+  if (textEl) textEl.value = '';
   document.getElementById('prayer-name').value = '';
   document.getElementById('prayer-q').value = '';
   document.getElementById('prayer-verses').value = '';
