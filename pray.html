@@ -114,15 +114,38 @@ function uploadPrayer(event) {
   const reader = new FileReader();
   reader.onload = function(e) {
     const text = e.target.result;
-    document.getElementById('prayer-result').innerHTML = 
-      '<label style="display:block;font-weight:600;margin-bottom:0.3rem;">Edit prayer</label>' +
-      '<textarea id="prayer-text" style="width:100%;min-height:120px;padding:0.7rem;border:1px solid var(--border);border-radius:0.5rem;">' + 
-      text.replace(/</g, '<').replace(/>/g, '>') + 
-      '</textarea>';
+    window.currentPrayerText = text;
+    showPrayerReadMode(text);
     document.getElementById('prayer-name').value = file.name.replace(/\.txt$/i, '');
   };
   reader.readAsText(file);
   event.target.value = '';
+}
+
+function showPrayerReadMode(text) {
+  document.getElementById('prayer-result').innerHTML = 
+    '<div style="padding:0.75rem;background:var(--surface);border:1px solid var(--border);border-radius:0.5rem;white-space:pre-wrap;">' + 
+    text.replace(/</g, '<').replace(/>/g, '>') + 
+    '</div>' +
+    '<button class="btn quiet" type="button" onclick="editPrayer()" style="margin-top:0.5rem;">Edit</button>';
+}
+
+function editPrayer() {
+  const text = window.currentPrayerText || '';
+  document.getElementById('prayer-result').innerHTML = 
+    '<label style="display:block;font-weight:600;margin-bottom:0.3rem;">Edit prayer</label>' +
+    '<textarea id="prayer-text" style="width:100%;min-height:120px;padding:0.7rem;border:1px solid var(--border);border-radius:0.5rem;">' + 
+    text.replace(/</g, '<').replace(/>/g, '>') + 
+    '</textarea>' +
+    '<button class="btn quiet" type="button" onclick="doneEditing()" style="margin-top:0.5rem;">Done</button>';
+}
+
+function doneEditing() {
+  const textEl = document.getElementById('prayer-text');
+  if (textEl) {
+    window.currentPrayerText = textEl.value;
+    showPrayerReadMode(textEl.value);
+  }
 }
 
 function clearPrayer() {
